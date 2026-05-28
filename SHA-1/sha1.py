@@ -88,10 +88,6 @@ if __name__ == '__main__':
     import os
     from outputColor import red, green, yellow, blue, cyan, magenta, reset, white
 
-    def _print_banner():
-        print(cyan + '=' * 56 + reset)
-        print(yellow + '  SHA-1 哈希工具 (FIPS 180-4 纯 Python 实现)' + reset)
-        print(cyan + '=' * 56 + reset)
 
     def _show_hash(label: str, data: bytes, color: str):
         digest = sha1(data)
@@ -101,8 +97,6 @@ if __name__ == '__main__':
         print(f'{white}[{label}]{reset} {green}{preview}{reset}')
         print(f'  {magenta}SHA-1:{reset} {color}{digest}{reset}')
         print()
-
-    _print_banner()
 
     if len(sys.argv) > 1:
         # 文件模式

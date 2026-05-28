@@ -1,7 +1,6 @@
 import os
 import sys
 import tempfile
-import pytest
 from sha1 import sha1, sha1_file
 
 
@@ -96,9 +95,6 @@ class TestFileChangeDetection:
 if __name__ == '__main__':
     from outputColor import red, green, yellow, cyan, reset
 
-    print(cyan + '=' * 40 + reset)
-    print(yellow + '  SHA-1 测试套件' + reset)
-    print(cyan + '=' * 40 + reset)
     print()
 
     # 收集所有测试
