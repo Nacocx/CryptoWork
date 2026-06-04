@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JWT 身份认证系统</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="auth-panel">
+      <div class="brand">
+        <div class="mark">JWT</div>
+        <div>
+          <h1>身份认证系统</h1>
+          <p>RSA-Sign 生成与验证 JWT</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <label>
+          用户名
+          <input id="username" name="username" value="alice" autocomplete="username">
+        </label>
+        <label>
+          密码
+          <input id="password" name="password" type="password" value="alice123" autocomplete="current-password">
+        </label>
+        <button type="submit">登录并签发 Token</button>
+      </form>
+
+      <div class="accounts">
+        <span>测试账号</span>
+        <button type="button" data-user="alice" data-pass="alice123">alice / admin</button>
+        <button type="button" data-user="bob" data-pass="bob123">bob / user</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <button id="meButton" type="button">访问 /api/me</button>
+        <button id="adminButton" type="button">访问 /api/admin</button>
+        <button id="tamperButton" type="button">篡改 Token</button>
+        <button id="logoutButton" type="button" class="ghost">退出</button>
+      </div>
+
+      <div class="grid">
+        <article class="panel">
+          <h2>Token Payload</h2>
+          <pre id="payloadBox">尚未登录</pre>
+        </article>
+        <article class="panel">
+          <h2>JWT Token</h2>
+          <textarea id="tokenBox" spellcheck="false" placeholder="登录后这里会显示 JWT"></textarea>
+        </article>
+        <article class="panel wide">
+          <h2>接口响应</h2>
+          <pre id="resultBox">等待操作</pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
