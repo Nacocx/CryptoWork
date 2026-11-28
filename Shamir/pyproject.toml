@@ -1,0 +1,19 @@
+[project]
+name = "shamir"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Nacocx", email = "88483952+Nacocx@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "sympy>=1.14.0",
+]
+
+[project.scripts]
+shamir = "shamir:main"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
