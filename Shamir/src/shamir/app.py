@@ -66,9 +66,9 @@ def shamir(n,k,S,p):
                     Coefficients,i,p
                 )
             )
-        )    
+        )
     return pos
-    
+
 def reconstruct(shares, p):
     secret = 0
     for j, (xj, yj) in enumerate(shares):
@@ -79,14 +79,14 @@ def reconstruct(shares, p):
                 continue
             numerator = (numerator * (-xm)) % p
             denominator = (denominator * (xj - xm)) % p
-            
+
         secret = (secret + yj * numerator * pow(denominator, -1, p)) % p
     return secret
 
 
 def main():
     N=51
-    K=32
+    K=12
     Sc=1561111
     P=generatePrime(32,Sc,N)
     shares=shamir(N,K,Sc,P)
